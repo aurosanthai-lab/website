@@ -7,7 +7,7 @@ $('#quote').onsubmit=e=>{
  const data=new FormData(e.target)
  window.open('https://wa.me/919787332777?text='+encodeURIComponent('Hello Auro Santhai, please quote for '+data.get('product')+'. '+data.get('project')),'_blank','noopener')
 }
-const groups={'Modular cabins':[141,2,1],'Water tanks':[137],'Sanitation units':[134,123,139,129,124,125,126,127,128,131,132],'Interiors':[136,111,108,112,109,110,113],'Delivery':[106,105,107]}
+const groups={'Modular cabins':[141,2,1],'Water tanks':[137,101],'Sanitation units':[134,123,139,129,124,125,126,127,128,131,132],'Interiors':[136,111,108,112,109,110,113],'Delivery':[106,105,107],'RCC rings':[143,31],'RCC pipes':[30,28],'Septic tanks':[147,148]}
 const names=Object.keys(groups),photos=Array.from({length:Math.max(...Object.values(groups).map(a=>a.length))},(_,i)=>Object.values(groups).map(a=>a[i]).filter(Boolean)).flat()
 function button(parent,html,click){
  const b=document.createElement('button')
@@ -28,7 +28,7 @@ light.onclose=photoMode
 mode.onclick=()=>{
  if(preview>=0)return photoMode()
  const n=list[index]
- preview=n===136||category(n)==='Delivery'?1:category(n)==='Interiors'?3:names.indexOf(category(n))+1
+ preview=n===136?1:[1,2,3,3,1,0,4,2][names.indexOf(category(n))]
  $('#light img').hidden=true
  light.insertBefore(stage,$('#light img'))
  mode.textContent='Back to photo'
@@ -76,6 +76,10 @@ all('.switch button').forEach((b,i)=>b.onclick=()=>{select(i)})
 const stage=$('#stage')
 const story=$('#story'), hero=$('.hero')
 const heroNames=['Concrete rings',...names.slice(0,3),'Pipes & rings']
+$('#productPhotos').onclick=()=>{
+ const key=['RCC rings','Modular cabins','Water tanks','Sanitation units','RCC pipes'][current]
+ filter(key);show(0)
+}
 $('#ringPhotos').onclick=()=>{$('#quote select').value='Concrete rings';$('#contact').scrollIntoView()}
 const titles=['Concrete<br>Rings','Modular<br>Cabins','Water<br>Tanks','Sanitation<br>Units','Pipes &amp;<br>Rings']
 const copy=['Precast concrete rings for drainage and sanitation projects across Puducherry and Tamil Nadu.','Explore our modular cabins in two finishes. Drag the model to see the roof, awning and window details.',
